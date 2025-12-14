@@ -1,0 +1,26 @@
+[DEFAULT]
+bantime  = {{ fail2ban_bantime }}
+findtime = {{ fail2ban_findtime }}
+maxretry = {{ fail2ban_maxretry }}
+backend  = systemd
+banaction = iptables-multiport
+
+[sshd]
+enabled  = true
+port     = {{ ssh_port }}
+filter   = sshd
+logpath  = %(sshd_log)s
+
+[proxmox]
+enabled  = true
+port     = https,http,8006
+filter   = proxmox
+logpath  = /var/log/daemon.log
+maxretry = 3
+
+[grafana]
+enabled  = true
+port     = {{ grafana_port }}
+filter   = grafana
+logpath  = /var/log/grafana/grafana.log
+maxretry = 5
